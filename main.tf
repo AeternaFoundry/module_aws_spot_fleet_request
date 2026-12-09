@@ -3,26 +3,26 @@ resource "aws_spot_fleet_request" "spot_fleet_requests" {
 
   iam_fleet_role                      = each.value.iam_fleet_role
   target_capacity                     = each.value.target_capacity
-  valid_from                          = each.value.valid_from
-  terminate_instances_with_expiration = each.value.terminate_instances_with_expiration
-  terminate_instances_on_delete       = each.value.terminate_instances_on_delete
-  target_group_arns                   = each.value.target_group_arns
-  target_capacity_unit_type           = each.value.target_capacity_unit_type
-  tags_all                            = each.value.tags_all
-  tags                                = each.value.tags
-  spot_price                          = each.value.spot_price
-  replace_unhealthy_instances         = each.value.replace_unhealthy_instances
-  region                              = each.value.region
-  on_demand_target_capacity           = each.value.on_demand_target_capacity
-  on_demand_max_total_price           = each.value.on_demand_max_total_price
-  on_demand_allocation_strategy       = each.value.on_demand_allocation_strategy
-  load_balancers                      = each.value.load_balancers
-  instance_pools_to_use_count         = each.value.instance_pools_to_use_count
-  instance_interruption_behaviour     = each.value.instance_interruption_behaviour
-  fleet_type                          = each.value.fleet_type
-  excess_capacity_termination_policy  = each.value.excess_capacity_termination_policy
-  context                             = each.value.context
   allocation_strategy                 = each.value.allocation_strategy
+  context                             = each.value.context
+  excess_capacity_termination_policy  = each.value.excess_capacity_termination_policy
+  fleet_type                          = each.value.fleet_type
+  instance_interruption_behaviour     = each.value.instance_interruption_behaviour
+  instance_pools_to_use_count         = each.value.instance_pools_to_use_count
+  load_balancers                      = each.value.load_balancers
+  on_demand_allocation_strategy       = each.value.on_demand_allocation_strategy
+  on_demand_max_total_price           = each.value.on_demand_max_total_price
+  on_demand_target_capacity           = each.value.on_demand_target_capacity
+  region                              = each.value.region
+  replace_unhealthy_instances         = each.value.replace_unhealthy_instances
+  spot_price                          = each.value.spot_price
+  tags                                = each.value.tags
+  tags_all                            = each.value.tags_all
+  target_capacity_unit_type           = each.value.target_capacity_unit_type
+  target_group_arns                   = each.value.target_group_arns
+  terminate_instances_on_delete       = each.value.terminate_instances_on_delete
+  terminate_instances_with_expiration = each.value.terminate_instances_with_expiration
+  valid_from                          = each.value.valid_from
   valid_until                         = each.value.valid_until
   wait_for_fulfillment                = each.value.wait_for_fulfillment
 
@@ -195,6 +195,15 @@ resource "aws_spot_fleet_request" "spot_fleet_requests" {
           replacement_strategy = capacity_rebalance.value.replacement_strategy
         }
       }
+    }
+  }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
     }
   }
 }

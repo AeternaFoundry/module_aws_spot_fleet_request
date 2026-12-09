@@ -123,31 +123,35 @@ Optional:
     - spot_maintenance_strategies (block):
         - capacity_rebalance (optional, block):
             - replacement_strategy (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     iam_fleet_role                      = string
     target_capacity                     = number
-    valid_from                          = optional(string)
-    terminate_instances_with_expiration = optional(bool)
-    terminate_instances_on_delete       = optional(string)
-    target_group_arns                   = optional(set(string))
-    target_capacity_unit_type           = optional(string)
-    tags_all                            = optional(map(string))
-    tags                                = optional(map(string))
-    spot_price                          = optional(string)
-    replace_unhealthy_instances         = optional(bool)
-    region                              = optional(string)
-    on_demand_target_capacity           = optional(number)
-    on_demand_max_total_price           = optional(string)
-    on_demand_allocation_strategy       = optional(string)
-    load_balancers                      = optional(set(string))
-    instance_pools_to_use_count         = optional(number)
-    instance_interruption_behaviour     = optional(string)
-    fleet_type                          = optional(string)
-    excess_capacity_termination_policy  = optional(string)
-    context                             = optional(string)
     allocation_strategy                 = optional(string)
+    context                             = optional(string)
+    excess_capacity_termination_policy  = optional(string)
+    fleet_type                          = optional(string)
+    instance_interruption_behaviour     = optional(string)
+    instance_pools_to_use_count         = optional(number)
+    load_balancers                      = optional(set(string))
+    on_demand_allocation_strategy       = optional(string)
+    on_demand_max_total_price           = optional(string)
+    on_demand_target_capacity           = optional(number)
+    region                              = optional(string)
+    replace_unhealthy_instances         = optional(bool)
+    spot_price                          = optional(string)
+    tags                                = optional(map(string))
+    tags_all                            = optional(map(string))
+    target_capacity_unit_type           = optional(string)
+    target_group_arns                   = optional(set(string))
+    terminate_instances_on_delete       = optional(string)
+    terminate_instances_with_expiration = optional(bool)
+    valid_from                          = optional(string)
     valid_until                         = optional(string)
     wait_for_fulfillment                = optional(bool)
     launch_specification = optional(list(object({
@@ -265,6 +269,11 @@ EOT
         replacement_strategy = optional(string)
       }))
     }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -280,7 +289,7 @@ EOT
         v.excess_capacity_termination_policy == null || (contains(["Default", "NoTermination"], v.excess_capacity_termination_policy))
       )
     ])
-    error_message = "must be one of: Default, NoTermination"
+    error_message = "must be one of: \"Default\", \"NoTermination\""
   }
   validation {
     condition = alltrue([
